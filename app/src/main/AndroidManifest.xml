@@ -7,10 +7,10 @@
  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED" />
  <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-	
+
     <application
         android:label="ProtectedWorkProfile"
-		android:icon="@drawable/ic_launcher"
+		android:icon="@drawable/icon"
 		android:allowBackup="false"
 		android:debuggable="false"
 		android:largeHeap="true"
@@ -18,7 +18,7 @@
         android:fullBackupContent="false"
 		android:extractNativeLibs="false"
         android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
-		
+
 	<receiver android:name=".NucleusReceiver" 
 	android:exported="false"
 	android:label="Receiver"
@@ -31,22 +31,33 @@
 	<intent-filter android:priority="999">
         <action android:name="android.intent.action.MANAGED_PROFILE_UNLOCKED" />
      </intent-filter>
-	 <intent-filter>
+	<intent-filter>
         <action android:name="android.hardware.usb.action.USB_ACCESSORY_ATTACHED" />
         <action android:name="android.hardware.usb.action.USB_ACCESSORY_DETACHED" />
         <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
         <action android:name="android.hardware.usb.action.USB_DEVICE_DETACHED" />
-    </intent-filter>	
+    </intent-filter>
     </receiver>
 
 		<activity android:name=".SystemAppsActivity"
             android:exported="false"
 			android:launchMode="singleInstance"
 			android:screenOrientation="portrait"
-			android:label="AddSystemApps"
+			android:label="Add System Apps"
 		    android:excludeFromRecents="true">
         </activity>
-	
+
+		<activity-alias
+    android:name=".LauncherAlias"
+	android:enabled="true"
+    android:targetActivity=".MainActivity"
+    android:exported="true"> 
+    <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+    </intent-filter>	
+   </activity-alias>
+		
 		<activity android:name=".SecurityActivity"
             android:exported="false"
 			android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"
@@ -70,10 +81,10 @@
 
 		<activity android:name=".CopeActivity"
             android:exported="false"
-			android:launchMode="singleInstance"
 			android:screenOrientation="portrait"
+			android:launchMode="singleInstance"
 			android:label="Control Panel"
-		    android:excludeFromRecents="true">          
+		    android:excludeFromRecents="true">
         </activity>
 
 		<activity android:name=".DestroyActivity"
@@ -82,7 +93,7 @@
 			android:showWhenLocked="true"			
 			android:launchMode="singleInstance"
 			android:screenOrientation="portrait"
-			android:label="⁢WipeData🔥"
+			android:label="⁢Wipe Data🔥"
 			android:excludeFromRecents="true">
         </activity>
 		
@@ -90,25 +101,17 @@
             android:exported="false"
 			android:launchMode="singleInstance"
 			android:screenOrientation="portrait"
-			android:label="StartApps"
+			android:label="Start Apps"
 		    android:excludeFromRecents="true">
         </activity>
-		
-       <activity android:name=".MainActivity"
-            android:exported="true"
+
+		 <activity android:name=".MainActivity"
+            android:exported="false"
+		    android:enabled="true"
 			android:directBootAware="true"
 			android:showWhenLocked="true"
-		    android:label="​⁢ProtectedWorkProfile"
 		    android:screenOrientation="portrait"
-		    android:excludeFromRecents="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-		   	<intent-filter>
-              <action android:name="android.app.action.PROVISIONING_SUCCESSFUL" />
-              <category android:name="android.intent.category.DEFAULT" />
-          </intent-filter>
+		    android:excludeFromRecents="true">		
         </activity>
 
 		<activity android:name=".ZeroActivity"
@@ -117,48 +120,29 @@
 		    android:screenOrientation="portrait"
 		    android:excludeFromRecents="true">
         </activity>
-		
-
-		<activity android:name=".SelectActivity"
-            android:exported="false"
-			android:label="SelectKeyboard"
-			android:enabled="true"
-			android:screenOrientation="portrait"
-			android:launchMode="singleInstance"
-		    android:excludeFromRecents="true">
-        </activity>
-
+			
 		<activity android:name=".DisableActivity"
             android:exported="false"
-			android:label="DisableApps"
-			android:screenOrientation="portrait"
-			android:enabled="true"
-			android:launchMode="singleInstance"
-		    android:excludeFromRecents="true">
-        </activity>		
-
-		<activity android:name=".HardwareSettingsActivity"
-            android:exported="false"
-			android:label="SecuritySettings"
+			android:label="Disable Apps"
 			android:screenOrientation="portrait"
 			android:enabled="true"
 			android:launchMode="singleInstance"
 		    android:excludeFromRecents="true">
         </activity>
 
-		<service
+	<service
     android:name=".WatcherService"
 	android:directBootAware="true"
-	android:foregroundServiceType="systemExempted"
-	android:stopWithTask="false"			
     android:permission="android.permission.BIND_DEVICE_ADMIN"
+	android:foregroundServiceType="systemExempted" 
+	android:stopWithTask="false"	
     android:exported="true">
     <intent-filter>
         <action android:name="android.app.action.DEVICE_ADMIN_SERVICE" />
     </intent-filter>
     </service>
 
-		<service
+		 <service
             android:name="background.work.around.HelperService"
 			android:directBootAware="true"
 			android:process=":serv1"
@@ -191,7 +175,7 @@
                 <action android:name="${applicationId}.ALARM" />
             </intent-filter>
         </receiver>
-        		
+				
         <receiver android:name=".MyDeviceAdminReceiver"
             android:label="Admin"
 			android:directBootAware="true"
@@ -211,7 +195,7 @@
             android:exported="false"
 			android:launchMode="singleInstance"
 			android:screenOrientation="portrait"	
-			android:label="UltraProtectMode"
+			android:label="Ultra Protect Mode"
 		    android:excludeFromRecents="true">        
         </activity>
 
