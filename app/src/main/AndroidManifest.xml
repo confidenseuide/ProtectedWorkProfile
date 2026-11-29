@@ -21,7 +21,6 @@
 
 	<receiver android:name=".NucleusReceiver" 
 	android:exported="false"
-	android:label="Receiver"
 	android:enabled="true"
 	android:directBootAware="true">
      <intent-filter android:priority="999">
@@ -175,8 +174,7 @@
         </receiver>
 				
         <receiver android:name=".MyDeviceAdminReceiver"
-            android:label="Admin"
-			android:directBootAware="true"
+            android:directBootAware="true"
             android:permission="android.permission.BIND_DEVICE_ADMIN"
             android:exported="true">
             <meta-data android:name="android.app.device_admin" 
