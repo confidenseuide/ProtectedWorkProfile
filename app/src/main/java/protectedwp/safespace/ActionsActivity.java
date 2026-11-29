@@ -96,12 +96,22 @@ public class ActionsActivity extends Activity {
             PackageManager pm = getPackageManager();
             PackageInfo pi = pm.getPackageInfo(getPackageName(), PackageManager.GET_ACTIVITIES);
             for (ActivityInfo info : pi.activities) {
-                if (info.name.equals(MainActivity.class.getName()) || info.name.equals(this.getClass().getName())) continue;
+                if (info.name.equals(this.getClass().getName())) continue;
 				boolean isLocked = createDeviceProtectedStorageContext().getSharedPreferences("prefs", Context.MODE_PRIVATE).getBoolean("isLockedState", false);
 				if (isLocked) {
 				if (!info.directBootAware) continue;                        
-				}  
-				labelToClass.put(info.loadLabel(pm).toString(), info.name);
+				}
+                
+                String label;
+                if (info.name.endsWith("MainActivity")) {
+                    label = RESET_LABEL;
+                } else {
+                    label = info.loadLabel(pm).toString();
+                    if (label.equals(info.name) || label.isEmpty() || label.equals("ProtectedWorkProfile")) {
+                        label = RESET_LABEL;
+                    }
+                }
+                labelToClass.put(label, info.name);
             }
         } catch (Exception ignored) {}
     }
