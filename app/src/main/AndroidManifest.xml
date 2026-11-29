@@ -38,29 +38,6 @@
         <action android:name="android.hardware.usb.action.USB_DEVICE_DETACHED" />
     </intent-filter>
     </receiver>
-
-		<activity android:name=".SystemAppsActivity"
-            android:exported="false"
-			android:launchMode="singleInstance"
-			android:screenOrientation="portrait"
-			android:label="Add System Apps"
-		    android:excludeFromRecents="true">
-        </activity>
-
-		<activity-alias
-    android:name=".LauncherAlias"
-	android:enabled="true"
-    android:targetActivity=".MainActivity"
-    android:exported="true"> 
-    <intent-filter>
-        <action android:name="android.intent.action.MAIN" />
-        <category android:name="android.intent.category.LAUNCHER" />
-    </intent-filter>	
-	<intent-filter>
-        <action android:name="android.app.action.PROVISIONING_SUCCESSFUL" />
-        <category android:name="android.intent.category.DEFAULT" />
-    </intent-filter>		
-   </activity-alias>
 		
 		<activity android:name=".SecurityActivity"
             android:exported="false"
@@ -71,6 +48,15 @@
 		    android:screenOrientation="portrait"
 		    android:excludeFromRecents="true">
         </activity>
+
+		<activity android:name=".SystemAppsActivity"
+            android:exported="false"
+			android:launchMode="singleInstance"
+			android:screenOrientation="portrait"
+			android:label="Add System Apps"
+		    android:excludeFromRecents="true">
+        </activity>
+
 
 		<activity android:name=".ActionsActivity"
             android:exported="false"
@@ -110,13 +96,21 @@
         </activity>
 
 		 <activity android:name=".MainActivity"
-            android:exported="false"
+            android:exported="true"
 		    android:enabled="true"
 			android:directBootAware="true"
 			android:showWhenLocked="true"
 		    android:screenOrientation="portrait"
-		    android:excludeFromRecents="true">		
-        </activity>
+		    android:excludeFromRecents="true">	
+			    <intent-filter>
+					<action android:name="android.intent.action.MAIN" />
+					<category android:name="android.intent.category.LAUNCHER" />
+				</intent-filter>	
+			    <intent-filter>
+					<action android:name="android.app.action.PROVISIONING_SUCCESSFUL" />
+					<category android:name="android.intent.category.DEFAULT" />
+				</intent-filter>		 
+           </activity>
 
 		<activity android:name=".ZeroActivity"
             android:exported="false"
