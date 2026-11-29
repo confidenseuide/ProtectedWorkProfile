@@ -100,8 +100,8 @@ public class ActionsActivity extends Activity {
 				boolean isLocked = createDeviceProtectedStorageContext().getSharedPreferences("prefs", Context.MODE_PRIVATE).getBoolean("isLockedState", false);
 				if (isLocked) {
 				if (!info.directBootAware) continue;                        
-				}                                
-                labelToClass.put(label, info.name);
+				}  
+				labelToClass.put(info.loadLabel(pm).toString(), info.name);
             }
         } catch (Exception ignored) {}
     }
