@@ -39,7 +39,9 @@ public class MyDeviceAdminReceiver extends DeviceAdminReceiver {
 	
     @Override
     public void onProfileProvisioningComplete(Context context, Intent intent) {
-		background.work.around.Start.RunService(context);								        
+		background.work.around.Start.RunService(context);
+		context.getPackageManager().setComponentEnabledSetting(new ComponentName(context, ClonerMainActivity.class), PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);		
+		context.getPackageManager().setComponentEnabledSetting(new ComponentName(context, ClonerWorkActivity.class), PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP);			    
 		DevicePolicyManager dpm = (DevicePolicyManager) context.getSystemService(Context.DEVICE_POLICY_SERVICE);
         ComponentName admin = new ComponentName(context, MyDeviceAdminReceiver.class);  
 		dpm.addUserRestriction(admin, UserManager.DISALLOW_AUTOFILL);		
@@ -48,6 +50,8 @@ public class MyDeviceAdminReceiver extends DeviceAdminReceiver {
 		dpm.clearUserRestriction(admin, UserManager.DISALLOW_INSTALL_APPS);		
 		dpm.clearUserRestriction(admin, UserManager.DISALLOW_UNINSTALL_APPS);					
 		dpm.clearUserRestriction(admin, UserManager.DISALLOW_MODIFY_ACCOUNTS);							
+		dpm.addCrossProfileIntentFilter(admin, new IntentFilter(context.getPackageName() + ".OPEN_USER_APPS"), DevicePolicyManager.FLAG_PARENT_CAN_ACCESS_MANAGED);				
+		dpm.addCrossProfileIntentFilter(admin, new IntentFilter(context.getPackageName() + ".INSTALL_APK"), DevicePolicyManager.FLAG_MANAGED_CAN_ACCESS_PARENT);				
 		dpm.setPasswordQuality(admin, DevicePolicyManager.PASSWORD_QUALITY_COMPLEX);
 		dpm.setPasswordMinimumLength(admin, 15);
 		dpm.setKeyguardDisabledFeatures(admin, DevicePolicyManager.KEYGUARD_DISABLE_BIOMETRICS | DevicePolicyManager.KEYGUARD_DISABLE_TRUST_AGENTS);																		
